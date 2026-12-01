@@ -5,18 +5,18 @@ import { CHEATSHEET, EXAMPLES, insertText, type Snippet } from '../lib/store';
 
 export const groupClass = (i: number) => `g${((i - 1) % 6) + 1}`;
 
-export function ExplainTree(props: { items: Explanation[] }) {
+export function ExplainTree(props: { items: Explanation[]; onPick?: (span: [number, number]) => void }) {
   return (
     <ul class="tree">
       <For each={props.items}>
         {(e) => (
           <li class={e.group ? groupClass(e.group) : ''} classList={{ grp: !!e.group }}>
-            <div class="line">
+            <button class="line" type="button" title="Select this part of the pattern" onClick={() => e.span && props.onPick?.(e.span)}>
               <code class="src">{e.source || '∅'}</code>
               <span class="txt">{e.text}</span>
-            </div>
+            </button>
             <Show when={e.children.length}>
-              <ExplainTree items={e.children} />
+              <ExplainTree items={e.children} onPick={props.onPick} />
             </Show>
           </li>
         )}

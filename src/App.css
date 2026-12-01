@@ -79,7 +79,7 @@ main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); g
 .tree { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .tree .tree { margin: 4px 0 4px 12px; padding-left: 12px; border-left: 1px solid var(--line); }
 .tree li.grp > .tree { border-left: 2px solid var(--g); }
-.line { display: grid; grid-template-columns: minmax(64px, max-content) 1fr; gap: 12px; align-items: baseline; padding: 5px 8px; border-radius: 8px; }
+.line { width: 100%; display: grid; grid-template-columns: minmax(64px, max-content) 1fr; gap: 12px; align-items: baseline; padding: 5px 8px; border: 0; border-radius: 8px; background: transparent; text-align: left; cursor: pointer; }
 .line:hover { background: var(--panel-2); }
 .src { font-family: var(--mono); font-size: 0.82rem; color: var(--accent); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .grp > .line .src { color: var(--g); }

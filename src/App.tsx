@@ -214,7 +214,13 @@ export default function App() {
               <M when={tab() === 'explain'}>
                 <Show when={!parsed().error} fallback={<p class="empty">Fix the error to see an explanation.</p>}>
                   <Show when={pattern()} fallback={<p class="empty">Type a pattern to see it explained.</p>}>
-                    <ExplainTree items={explanation()} />
+                    <ExplainTree
+                      items={explanation()}
+                      onPick={([a, b]) => {
+                        patternInput.focus();
+                        patternInput.setSelectionRange(a, b);
+                      }}
+                    />
                   </Show>
                   <Show when={flags()}>
                     <div class="flag-notes">
