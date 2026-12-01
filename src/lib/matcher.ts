@@ -24,6 +24,14 @@ export interface MatchResult {
 export const MAX_MATCHES = 1000;
 export const TIME_BUDGET_MS = 250;
 
+/** Strip the engine's "Invalid regular expression: /pattern/flags: " prefix. */
+export function cleanError(message: string, pattern: string): string {
+  let m = message.replace(/^Invalid regular expression: /, '');
+  const prefix = `/${pattern}/`;
+  if (m.startsWith(prefix)) m = m.slice(prefix.length).replace(/^[a-z]*: /, '');
+  return m;
+}
+
 export function buildRegex(pattern: string, flags: string): RegExp {
   // always request indices so group positions are available
   const f = flags.includes('d') ? flags : flags + 'd';
@@ -42,7 +50,7 @@ export function findMatches(pattern: string, flags: string, text: string, now: (
   try {
     re = buildRegex(pattern, flags);
   } catch (e) {
-    return { matches: [], error: (e as Error).message.replace(/^Invalid regular expression: /, ''), truncated: false, ms: 0 };
+    return { matches: [], error: cleanError((e as Error).message, pattern), truncated: false, ms: 0 };
   }
   const names = groupNames(pattern);
   const matches: Match[] = [];

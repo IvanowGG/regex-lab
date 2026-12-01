@@ -3,7 +3,7 @@
 header { display: flex; justify-content: space-between; align-items: center; }
 .brand { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; }
 .brand .dim { color: var(--muted); }
-.logo { display: grid; place-items: center; height: 36px; padding: 0 10px; white-space: nowrap; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: 1rem; }
+.logo { display: inline-flex; align-items: center; height: 36px; padding: 0 10px; white-space: nowrap; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: 1rem; }
 .logo b { font-weight: 600; }
 .head-actions { display: flex; gap: 8px; }
 

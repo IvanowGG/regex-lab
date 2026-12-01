@@ -48,7 +48,7 @@ describe('findMatches', () => {
 
   it('returns engine errors instead of throwing', () => {
     const r = findMatches('(', 'g', 'x');
-    expect(r.error).toMatch(/Unterminated group/);
+    expect(r.error).toBe('Unterminated group');
     expect(findMatches('a', 'gg', 'a').error).toBeTruthy();
   });
 });
