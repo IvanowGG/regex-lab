@@ -27,11 +27,11 @@ describe('<App>', () => {
   });
 
   it('updates live and reports parse errors with a caret', () => {
-    type($<HTMLInputElement>('#pattern'), '\d+(');
+    type($<HTMLInputElement>('#pattern'), String.raw`\d+(`);
     expect($('.status').textContent).toMatch(/Error/);
     expect($('.caret')).toBeTruthy();
-    type($<HTMLInputElement>('#pattern'), '\d+');
-    expect($('.status').textContent).toContain('matches');
+    type($<HTMLInputElement>('#pattern'), String.raw`\d+`);
+    expect($('.status').textContent).toContain('12 matches');
     expect(location.hash.length).toBeGreaterThan(10);
   });
 
