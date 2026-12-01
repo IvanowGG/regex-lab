@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --r: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* dark (default: a lab bench at night) */
+  --bg: #0c0f14;
+  --grid: rgba(120, 180, 255, 0.045);
+  --panel: #121720;
+  --panel-2: #19202b;
+  --line: #242d3a;
+  --text: #dfe6f0;
+  --muted: #7d8a9c;
+  --accent: #5eead4;
+  --accent-ink: #04201b;
+  --error: #ff7b72;
+  --match: rgba(94, 234, 212, 0.22);
+  --match-alt: rgba(250, 204, 21, 0.22);
+  --match-line: rgba(94, 234, 212, 0.75);
+  --g1: #f472b6;
+  --g2: #60a5fa;
+  --g3: #facc15;
+  --g4: #a78bfa;
+  --g5: #fb923c;
+  --g6: #4ade80;
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f6f9;
+  --grid: rgba(20, 60, 120, 0.05);
+  --panel: #ffffff;
+  --panel-2: #f0f3f7;
+  --line: #dde3eb;
+  --text: #121821;
+  --muted: #5d6b7e;
+  --accent: #0d9488;
+  --accent-ink: #ffffff;
+  --error: #c92a2a;
+  --match: rgba(13, 148, 136, 0.18);
+  --match-alt: rgba(202, 138, 4, 0.2);
+  --match-line: rgba(13, 148, 136, 0.8);
+  --g1: #db2777;
+  --g2: #2563eb;
+  --g3: #b45309;
+  --g4: #7c3aed;
+  --g5: #c2410c;
+  --g6: #15803d;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; }
+:root[data-theme='light'] { color-scheme: light; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.g1 { --g: var(--g1); }
+.g2 { --g: var(--g2); }
+.g3 { --g: var(--g3); }
+.g4 { --g: var(--g4); }
+.g5 { --g: var(--g5); }
+.g6 { --g: var(--g6); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
