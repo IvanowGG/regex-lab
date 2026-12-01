@@ -24,6 +24,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Shareable URL state, dark and light themes, and a responsive layout.
 - CI (ESLint, tsc, Vitest, build), GitHub Pages deployment and tagged releases with a portable zip.
 
-[Unreleased]: https://github.com/OWNER/regex-lab/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/OWNER/regex-lab/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/OWNER/regex-lab/releases/tag/v1.0.0
+[Unreleased]: https://github.com/IvanowGG/regex-lab/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/IvanowGG/regex-lab/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/IvanowGG/regex-lab/releases/tag/v1.0.0

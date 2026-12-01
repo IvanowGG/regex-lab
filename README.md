@@ -6,15 +6,15 @@
 
 **Test regular expressions with live highlighting and capture groups, and get a plain-English explanation of any pattern.**
 
-[![CI](https://github.com/OWNER/regex-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/regex-lab/actions/workflows/ci.yml)
-[![Pages](https://github.com/OWNER/regex-lab/actions/workflows/pages.yml/badge.svg)](https://OWNER.github.io/regex-lab/)
-[![Release](https://img.shields.io/github/v/release/OWNER/regex-lab?sort=semver)](https://github.com/OWNER/regex-lab/releases)
+[![CI](https://github.com/IvanowGG/regex-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/IvanowGG/regex-lab/actions/workflows/ci.yml)
+[![Pages](https://github.com/IvanowGG/regex-lab/actions/workflows/pages.yml/badge.svg)](https://ivanowgg.github.io/regex-lab/)
+[![Release](https://img.shields.io/github/v/release/IvanowGG/regex-lab?sort=semver)](https://github.com/IvanowGG/regex-lab/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![SolidJS](https://img.shields.io/badge/SolidJS-1.9-2c4f7c?logo=solid&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 
-[**Open the lab →**](https://OWNER.github.io/regex-lab/)
+[**Open the lab →**](https://ivanowgg.github.io/regex-lab/)
 
 <img src="docs/screenshots/home-dark.png" alt="regex-lab: pattern, highlighted matches, replace preview and explanation tree" width="900" />
 
@@ -45,8 +45,8 @@ npm run dev          # http://localhost:5173
 
 | Way | How |
 | --- | --- |
-| **Use it online** | `https://OWNER.github.io/regex-lab/` |
-| **Release zip** | Download `regex-lab-vX.Y.Z.zip` from [Releases](https://github.com/OWNER/regex-lab/releases), unzip it, and serve the folder (`npx serve .`). It is built with relative paths. |
+| **Use it online** | `https://ivanowgg.github.io/regex-lab/` |
+| **Release zip** | Download `regex-lab-vX.Y.Z.zip` from [Releases](https://github.com/IvanowGG/regex-lab/releases), unzip it, and serve the folder (`npx serve .`). It is built with relative paths. |
 | **From source** | `npm install && npm run build`. The static site is written to `dist/`. |
 | **Your own GitHub Pages** | Fork the repo and set *Settings → Pages → Source* to **GitHub Actions**. |
 
