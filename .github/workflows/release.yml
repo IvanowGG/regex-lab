@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build (relative base so the zip works from any folder or host)
+        run: npm run build
+        env:
+          BASE_PATH: ./
+      - name: Package
+        run: cd dist && zip -r "../regex-lab-${GITHUB_REF_NAME}.zip" .
+      - name: Extract changelog section
+        run: awk -v h="## [${GITHUB_REF_NAME#v}]" 'index($0,h)==1{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          body_path: notes.md
+          files: regex-lab-${{ github.ref_name }}.zip
