@@ -23,7 +23,7 @@
 ## Features
 
 - **Live match highlighting**: matches are marked in the test text as you type, alternating colors make neighbouring matches easy to tell apart, and clicking a match selects it.
-- **Plain-English explanations from regex-lab's own parser**: a hand-written recursive-descent parser turns the pattern into an AST, and the explainer renders it as a nested tree. Each line shows the pattern slice it describes, and capture groups are color-coded.
+- **Plain-English explanations from regex-lab's own parser**: a hand-written recursive-descent parser turns the pattern into an AST, and the explainer renders it as a nested tree. Each line shows the pattern slice it describes, capture groups are color-coded, and clicking a line selects that slice in the pattern box.
 - **Matches and groups table**: every match with its position, numbered and named groups, their values and their indices. An optional group that did not take part shows as `undefined`.
 - **Replace preview** with `$1`, `$<name>`, `$&` and `$$`, using the engine's real `String.replace` semantics.
 - **Flags**: toggle `g i m s u y`. Each flag shows a short explanation.
@@ -133,7 +133,7 @@ What the tests cover:
 
 ## Roadmap
 
-- [ ] Hover an explanation line to highlight that part of the pattern
+- [ ] Highlight the matching part of the test text when hovering a group
 - [ ] Railroad diagram view of the AST
 - [ ] Unit-test mode: a list of strings that must or must not match
 - [ ] Export as JavaScript, Python or Go code
