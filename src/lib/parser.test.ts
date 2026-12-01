@@ -148,8 +148,9 @@ describe('explainer', () => {
   it('keeps the source slice and group index on each line', () => {
     const src = 'x(\\d+)';
     const e = explain(parse(src).ast, src);
-    expect(e[1]).toMatchObject({ source: '(\\d+)', group: 1 });
-    expect(e[1].children[0].source).toBe('\\d+');
+    expect(e[1]).toMatchObject({ source: '(\\d+)', group: 1, span: [1, 6] });
+    expect(e[1].children[0]).toMatchObject({ source: '\\d+', span: [2, 5] });
+    expect(e[0].span).toEqual([0, 1]);
   });
 
   it('describes quantifier ranges', () => {

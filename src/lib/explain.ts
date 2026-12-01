@@ -4,6 +4,8 @@ export interface Explanation {
   text: string;
   /** Pattern slice this line describes. */
   source: string;
+  /** [start, end) offsets of `source` in the pattern. */
+  span?: [number, number];
   /** Capture group index, used to color the line like the group's matches. */
   group?: number;
   children: Explanation[];
@@ -93,16 +95,16 @@ function atomText(n: Node): string | null {
 }
 
 export function explain(n: Node, src: string): Explanation[] {
-  const slice = (x: { start: number; end: number }) => src.slice(x.start, x.end);
+  const at = (x: { start: number; end: number }) => ({ source: src.slice(x.start, x.end), span: [x.start, x.end] as [number, number] });
   switch (n.type) {
     case 'alt':
       return [
         {
           text: `Match one of ${n.options.length} alternatives`,
-          source: slice(n),
+          ...at(n),
           children: n.options.map((o, i) => ({
             text: `Alternative ${i + 1}`,
-            source: slice(o),
+            ...at(o),
             children: explain(o, src),
           })),
         },
@@ -127,7 +129,7 @@ export function explain(n: Node, src: string): Explanation[] {
           const printable = !/[\u0000-\u001f\u007f]/.test(lit);
           out.push({
             text: chars.length === 1 || !printable ? `Match ${chars.map(describeChar).join(', then ')}` : `Match the text "${lit}"`,
-            source: src.slice(item.start, n.items[j - 1].end),
+            ...at({ start: item.start, end: n.items[j - 1].end }),
             children: [],
           });
           i = j;
@@ -145,41 +147,41 @@ export function explain(n: Node, src: string): Explanation[] {
         return [
           {
             text: n.kind === 'named' ? `Capture group #${n.index} "${n.name}"` : `Capture group #${n.index}`,
-            source: slice(n),
+            ...at(n),
             group: n.index,
             children: body,
           },
         ];
       }
-      return [{ text: GROUP_TEXT[n.kind], source: slice(n), children: body }];
+      return [{ text: GROUP_TEXT[n.kind], ...at(n), children: body }];
     }
     case 'quant': {
       const q = describeQuantifier(n.min, n.max, n.lazy);
       const simple = atomText(n.body);
-      if (simple) return [{ text: `Match ${simple}, ${q}`, source: slice(n), children: [] }];
+      if (simple) return [{ text: `Match ${simple}, ${q}`, ...at(n), children: [] }];
       const inner = explain(n.body, src);
-      return [{ text: `Repeat ${q}`, source: slice(n), children: inner }];
+      return [{ text: `Repeat ${q}`, ...at(n), children: inner }];
     }
     case 'anchor':
       return [
         {
           text: n.kind === 'start' ? 'Assert the start of the string (or line, with the m flag)' : 'Assert the end of the string (or line, with the m flag)',
-          source: slice(n),
+          ...at(n),
           children: [],
         },
       ];
     case 'boundary':
-      return [{ text: n.negated ? 'Assert a position that is not a word boundary' : 'Assert a word boundary', source: slice(n), children: [] }];
+      return [{ text: n.negated ? 'Assert a position that is not a word boundary' : 'Assert a word boundary', ...at(n), children: [] }];
     case 'backref':
       return [
         {
           text: typeof n.ref === 'number' ? `Match the same text as capture group #${n.ref}` : `Match the same text as group "${n.ref}"`,
-          source: slice(n),
+          ...at(n),
           children: [],
         },
       ];
     default:
-      return [{ text: `Match ${atomText(n)}`, source: slice(n), children: [] }];
+      return [{ text: `Match ${atomText(n)}`, ...at(n), children: [] }];
   }
 }
 
